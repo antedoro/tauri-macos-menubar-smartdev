@@ -1,8 +1,8 @@
 [package]
-name = "tauri-macos-menubar-app-example"
-version = "0.0.0"
-description = "A Tauri App"
-authors = ["Victor Aremu <me@victorare.mu>"]
+name = "smartdev"
+version = "0.2.0"
+description = "A Tauri App that monitors ESP32 devices through mosquitto and displays the data in a menubar app."
+authors = ["Vincenzo Antedoro <antedoro@gmail.com>"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html

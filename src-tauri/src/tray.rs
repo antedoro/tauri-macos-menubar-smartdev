@@ -8,7 +8,7 @@ use tauri_nspanel::ManagerExt;
 use crate::fns::position_menubar_panel;
 
 pub fn create(app_handle: &AppHandle) -> tauri::Result<TrayIcon> {
-    let icon = Image::from_bytes(include_bytes!("../icons/tray.png"))?;
+    let icon = Image::from_bytes(include_bytes!("../icons/icon.png"))?;
 
     TrayIconBuilder::with_id("tray")
         .icon(icon)

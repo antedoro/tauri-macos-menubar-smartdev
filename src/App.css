@@ -1,0 +1,110 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --card-bg: #e5e4e4;
+  --accent: #007bff;
+}
+
+[data-theme="dark"] {
+  --bg: #1e1e1e;
+  --text: #f0f0f0;
+  --card-bg: #2c2c2c;
+  --accent: #66ccff;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+h1 {
+  font-size: 1rem;
+  margin: 0;
+  text-align: center;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 0.8rem;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 90%;
+}
+
+.value {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.label {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Toggle dark/light switch */
+.theme-switch {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background-color: var(--accent);
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+}
