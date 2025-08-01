@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ESP32 DHT22 Monitor</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      padding-top: 50px;
+    }
+    .card {
+      background: white;
+      display: inline-block;
+      padding: 30px;
+      margin: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .value {
+      font-size: 3em;
+      color: #333;
+    }
+    .label {
+      font-size: 1.2em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dati da ESP32 - DHT22</h1>
+  <div class="card">
+    <div class="value" id="temp">-- °C</div>
+    <div class="label">Temperatura</div>
+  </div>
+  <div class="card">
+    <div class="value" id="hum">-- %</div>
+    <div class="label">Umidità</div>
+  </div>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script>
+    // Connessione al broker MQTT WebSocket
+    const client = mqtt.connect('ws://localhost:9001'); // cambia se il tuo broker ha un'altra porta
+
+    client.on('connect', () => {
+      console.log('Connesso al broker MQTT');
+      client.subscribe('esp32/dht22', err => {
+        if (!err) {
+          console.log('Iscritto a esp32/dht22');
+        }
+      });
+    });
+
+    client.on('message', (topic, message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        if (data.temp !== undefined) {
+          document.getElementById('temp').innerText = `${data.temp} °C`;
+        }
+        if (data.hum !== undefined) {
+          document.getElementById('hum').innerText = `${data.hum} %`;
+        }
+      } catch (e) {
+        console.error('Errore parsing JSON:', e);
+      }
+    });
+
+    client.on('error', err => {
+      console.error('Errore connessione MQTT:', err);
+    });
+  </script>
+</body>
+</html>

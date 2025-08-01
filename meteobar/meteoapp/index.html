@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DHT22 Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.min.css">
+
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="switch">
+      <input type="checkbox" id="theme-toggle">
+      <span class="slider"></span>
+    </div>
+    <div class="link" onclick="openSettings()">⚙️</div>
+  </div>
+
+  <h3 style="margin-top: 0.5rem;">ESP32 Monitor</h3>
+
+  <div class="card" id="temp-card">
+    <div class="value" id="temp">-- °C</div>
+    <div class="label">Temperatura</div>
+  </div>
+
+  <div class="card">
+    <div class="value" id="hum">-- %</div>
+    <div class="label">Umidità</div>
+  </div>
+
+  <canvas id="chart"></canvas>
+
+  <div class="log" id="log"></div>
+
+  <button onclick="downloadCSV()">💾 Esporta CSV</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Impostazioni</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h3>⚙️ Impostazioni</h3>
+
+  <div class="card">
+    <label for="topic">Topic MQTT</label><br>
+    <input type="text" id="topic" style="width: 100%;" />
+  </div>
+
+  <div class="card">
+    <label for="soglia">Soglia allarme temperatura (°C)</label><br>
+    <input type="number" id="soglia" min="0" max="100" style="width: 100%;" />
+  </div>
+
+  <div style="text-align: center;">
+    <button onclick="saveSettings()">💾 Salva</button>
+    <button onclick="back()">⬅️ Indietro</button>
+  </div>
+
+  <script>
+    document.getElementById('topic').value = localStorage.getItem('mqtt_topic') || 'esp32/dht22';
+    document.getElementById('soglia').value = localStorage.getItem('temp_alert') || 30;
+
+    function saveSettings() {
+      const topic = document.getElementById('topic').value;
+      const soglia = document.getElementById('soglia').value;
+      localStorage.setItem('mqtt_topic', topic);
+      localStorage.setItem('temp_alert', soglia);
+      back();
+    }
+
+    function back() {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
